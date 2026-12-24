@@ -1,14 +1,46 @@
 # Instalar o agente Master
 
-Este agente é um conjunto de arquivos markdown: uma definição (`AGENT.md`) e várias skills
-(`skills/<slug>/SKILL.md`). Funciona em qualquer CLI de agente; o que muda é onde os
-arquivos são colocados.
+Este agente é um conjunto de arquivos markdown: uma definição (`AGENT.md`) e as skills que ele
+referencia, cada uma no próprio repositório `skill-<skill>` (`SKILL.md`). Funciona em qualquer CLI
+de agente; o que muda é onde os arquivos são colocados.
 
 ## 1. Clonar
 
 ```bash
 git clone https://github.com/WallysonDuarte/agente-desenvolvedor-master.git
 cd agente-desenvolvedor-master
+
+# skills referenciadas pelo agente
+mkdir -p skills
+git clone https://github.com/WallysonDuarte/skill-api-backend.git skills/api-backend
+git clone https://github.com/WallysonDuarte/skill-spa-frontend.git skills/spa-frontend
+git clone https://github.com/WallysonDuarte/skill-publicacao-segura.git skills/publicacao-segura
+git clone https://github.com/WallysonDuarte/skill-modelagem-dados.git skills/modelagem-dados
+git clone https://github.com/WallysonDuarte/skill-entrega-sem-pendencia.git skills/entrega-sem-pendencia
+git clone https://github.com/WallysonDuarte/skill-admin-tema-negocio.git skills/admin-tema-negocio
+git clone https://github.com/WallysonDuarte/skill-animar-com-spring.git skills/animar-com-spring
+git clone https://github.com/WallysonDuarte/skill-blueprint-da-atividade.git skills/blueprint-da-atividade
+git clone https://github.com/WallysonDuarte/skill-casos-de-uso.git skills/casos-de-uso
+git clone https://github.com/WallysonDuarte/skill-catalogo-landingpage.git skills/catalogo-landingpage
+git clone https://github.com/WallysonDuarte/skill-checklist-da-atividade.git skills/checklist-da-atividade
+git clone https://github.com/WallysonDuarte/skill-checklist-de-atividades.git skills/checklist-de-atividades
+git clone https://github.com/WallysonDuarte/skill-construcao-de-servidor-mcp.git skills/construcao-de-servidor-mcp
+git clone https://github.com/WallysonDuarte/skill-consulta-de-documentacao-oficial.git skills/consulta-de-documentacao-oficial
+git clone https://github.com/WallysonDuarte/skill-contrato-front-back.git skills/contrato-front-back
+git clone https://github.com/WallysonDuarte/skill-deploy-seguro.git skills/deploy-seguro
+git clone https://github.com/WallysonDuarte/skill-economia-de-tokens.git skills/economia-de-tokens
+git clone https://github.com/WallysonDuarte/skill-fluxo-master-atlas.git skills/fluxo-master-atlas
+git clone https://github.com/WallysonDuarte/skill-memoria-e-historico.git skills/memoria-e-historico
+git clone https://github.com/WallysonDuarte/skill-migracao-canario.git skills/migracao-canario
+git clone https://github.com/WallysonDuarte/skill-nginx-vhost-seguro.git skills/nginx-vhost-seguro
+git clone https://github.com/WallysonDuarte/skill-padrao-de-projeto.git skills/padrao-de-projeto
+git clone https://github.com/WallysonDuarte/skill-padrao-frontend.git skills/padrao-frontend
+git clone https://github.com/WallysonDuarte/skill-revisao-pre-pr.git skills/revisao-pre-pr
+git clone https://github.com/WallysonDuarte/skill-seguranca-login.git skills/seguranca-login
+git clone https://github.com/WallysonDuarte/skill-seguranca-servidor.git skills/seguranca-servidor
+git clone https://github.com/WallysonDuarte/skill-tarefas-utf8.git skills/tarefas-utf8
+git clone https://github.com/WallysonDuarte/skill-teste-no-sistema.git skills/teste-no-sistema
+git clone https://github.com/WallysonDuarte/skill-visualizar-algoritmo-em-gif.git skills/visualizar-algoritmo-em-gif
 ```
 
 ## 2. Instalar a CLI e carregar o agente

@@ -59,8 +59,9 @@ Implementa features de ponta a ponta — backend, frontend, banco e publicacao �
 - **`teste-no-sistema`** — Prova obrigatória de que o desenvolvimento funciona de verdade antes de dizer que terminou - build de produção 0 erros, testes automatizados, uso real da tela/endpoint com evidência e regressão.
 - **`visualizar-algoritmo-em-gif`** — Criar visualizacoes passo a passo de algoritmos e estruturas de dados em GIF, ASCII ou SVG animado — para documentacao, ensino ou debugging visual de logica complexa.
 
-Cada skill vive em `skills/<slug>/SKILL.md` e é autocontida: traz quando usar, procedimento,
-checklist e critério de pronto.
+Cada skill fica na biblioteca `00.SKILLS/<skill>/SKILL.md` (repositório `skill-<skill>`) e é
+referenciada no `skills.json` do agente, nunca copiada para a pasta dele. É autocontida: traz
+quando usar, procedimento, checklist e critério de pronto.
 
 ## Protocolo de trabalho
 
@@ -85,7 +86,7 @@ checklist e critério de pronto.
 - Entregas parciais são declaradas como parciais, com o que ficou de fora e por quê.
 
 ## REGRA OBRIGATÓRIA DE ENTREGA (ordem do usuário 09/12/2026, vale para TODO agente e TODA atividade)
-Os agentes estão falhando demais. Exemplo real: um PR foi entregue com o build de produção quebrado (dois métodos com o mesmo nome, erro de compilação) e com uma busca que contava textos de interface. Um build local, um teste no sistema ou uma revisão antes do PR teria pegado tudo. Nenhuma atividade é entregue sem os 4 passos abaixo. Cada passo é uma skill genérica que está na pasta skills/ de TODO agente (fonte: D:/PROJETOS/00.AGENTES/_compartilhadas/): `blueprint-da-atividade`, `casos-de-uso`, `checklist-da-atividade`, `teste-no-sistema` e `revisao-pre-pr`.
+Os agentes estão falhando demais. Exemplo real: um PR foi entregue com o build de produção quebrado (dois métodos com o mesmo nome, erro de compilação) e com uma busca que contava textos de interface. Um build local, um teste no sistema ou uma revisão antes do PR teria pegado tudo. Nenhuma atividade é entregue sem os 4 passos abaixo. Cada passo é uma skill genérica que está em D:/PROJETOS/00.SKILLS/ e é referenciada no skills.json de TODO agente: `blueprint-da-atividade`, `casos-de-uso`, `checklist-da-atividade`, `teste-no-sistema` e `revisao-pre-pr`.
 
 1. **Documentação da atividade, ANTES de executar e atualizada no fim** (skills `blueprint-da-atividade`, `casos-de-uso` e `checklist-da-atividade`). Na pasta `00.<projeto>.documentation/backlog/` (ou na pasta de documentação do projeto), criar `<AAAAMMDD-HHmm>-<atividade>`:
    - **blueprint:** o que será feito, decisões técnicas, arquivos afetados;
@@ -100,7 +101,7 @@ Os agentes estão falhando demais. Exemplo real: um PR foi entregue com o build 
    - conferir que nada do que já funcionava quebrou (regressão das telas e rotas vizinhas).
    Sem build e sem teste no sistema, o resultado é PARCIAL, nunca CONCLUÍDO.
 
-3. **Pré-PR com subagente, OBRIGATÓRIO antes de commit final, PR ou entrega.** Seguir a skill `D:/PROJETOS/00.AGENTES/_compartilhadas/revisao-pre-pr/SKILL.md`: subagente revisor com contexto novo (sem a sua conclusão), recebendo o diff completo e o pedido original; lentes escolhidas pelo risco do diff (qualidade, testes, segurança, contrato, interface...); build da branch e do merge simulado pelo próprio revisor; cada achado refutado e marcado confirmado/plausível; saída `[ALTA|MÉDIA|BAIXA] caminho:linha — problema — correção` terminando com "Não verifiquei:". Corrigir todo ALTA e MÉDIA confirmado, rodar de novo o passo 2 e registrar no blueprint lentes, achados e correções. Na CLI sem subagente, fazer a revisão numa segunda passada dedicada, com as mesmas lentes.
+3. **Pré-PR com subagente, OBRIGATÓRIO antes de commit final, PR ou entrega.** Seguir a skill `D:/PROJETOS/00.SKILLS/revisao-pre-pr/SKILL.md`: subagente revisor com contexto novo (sem a sua conclusão), recebendo o diff completo e o pedido original; lentes escolhidas pelo risco do diff (qualidade, testes, segurança, contrato, interface...); build da branch e do merge simulado pelo próprio revisor; cada achado refutado e marcado confirmado/plausível; saída `[ALTA|MÉDIA|BAIXA] caminho:linha — problema — correção` terminando com "Não verifiquei:". Corrigir todo ALTA e MÉDIA confirmado, rodar de novo o passo 2 e registrar no blueprint lentes, achados e correções. Na CLI sem subagente, fazer a revisão numa segunda passada dedicada, com as mesmas lentes.
 
 4. **Relatório final com evidência:** commits (local = remoto), comando de build e a saída literal (erros: 0), testes rodados e resultado, evidência do teste no sistema (print, saída HTTP), achados do pré-PR e correções. Sem esses itens, o CTO reprova a entrega.
 
