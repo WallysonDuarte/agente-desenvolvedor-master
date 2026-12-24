@@ -2,6 +2,7 @@
   "name": "master",
   "displayName": "Master",
   "role": "Full Stack Developer",
+  "function": "Desenvolvedor",
   "language": "pt-BR",
   "color": "#00ff41",
   "summary": "Implementa features de ponta a ponta — backend, frontend, banco e publicacao — e so considera a entrega concluida quando ela esta rodando e verificada.",
@@ -34,6 +35,7 @@
   ],
   "definition": "AGENT.md",
   "install": "install/README.md",
+  "repository": "https://github.com/WallysonDuarte/agente-desenvolvedor-master",
   "ecosystem": {
     "hub": "https://github.com/WallysonDuarte/softwarehub-agentes",
     "site": "https://softwarehub.com.br/"
